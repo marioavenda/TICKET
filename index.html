@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #display{
+            height: 200px;
+            width: 40%;
+            border: 2px solid black;
+            border-radius: 10px;
+            overflow: scroll;
+        }
+    </style>
+</head>
+<body>
+    <h1>TPV</h1>
+    <p>
+    <label for="con">Concepto:</label>
+    <input type="text" name="con" id="con">
+    <label for="imp">Importe:</label>
+    <input type="text" name="imp" id="imp">
+    <button onclick="nuevaLinea()">Añadir</button>
+    </p>
+    <div id="display">
+
+    </div>
+    <h1 id="total">0</h1>
+    <script>
+        function nuevaLinea(){
+            let con = document.getElementById("con").value;
+            document.getElementById("display").innerHTML = document.getElementById("display").innerHTML + "<br>" + con;
+            //calcular total//
+            let imp = document.getElementById("imp").value;
+            document.getElementById("total").innerHTML = Number(document.getElementById("total").innerHTML) + Number(imp);
+
+
+        }
+    </script>
+</body>
+</html>
